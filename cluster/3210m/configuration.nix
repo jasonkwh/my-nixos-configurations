@@ -30,16 +30,13 @@ in
     resumeDevice = "/dev/disk/by-uuid/${swapUuid}";
   };
 
-  # X11 session needs QT_IM_MODULE/XMODIFIERS, which waylandFrontend=true omits.
-  i18n.inputMethod.fcitx5.waylandFrontend = lib.mkForce false;
-
-  # Optimus: HD 4000 drives the display, GT 640M LE offload via legacy 470
-  # (Kepler; if lspci shows device id 1140 it's Fermi — switch to legacy_390).
-  # PCI bus IDs must be filled in from `lspci | grep -E "VGA|3D"` after boot.
+  # Optimus PRIME offload: HD 4000 (modesetting) drives the Wayland
+  # session; GT 640M LE (GK107, 10de:0fd3 Kepler) is render-offload only
+  # via legacy 470. videoDrivers still selects those kernel modules —
+  # 470 has no Wayland GBM, and newer proprietary drivers dropped Kepler.
+  # If lspci shows device id 1140 it's Fermi: switch to legacy_390.
+  # Bus IDs from lspci on host.
   services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
-
-  # Optimus PRIME offload: HD 4000 drives the display, GT 640M LE (GK107,
-  # 10de:0fd3 Kepler) offload via legacy 470. Bus IDs from lspci on host.
   hardware.nvidia = {
     prime = {
       offload.enable = true;

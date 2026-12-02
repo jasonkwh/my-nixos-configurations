@@ -35,9 +35,6 @@ in
 
   services.xserver.videoDrivers = [ "modesetting" "radeon" ];
 
-  # X11 session needs QT_IM_MODULE/XMODIFIERS, which waylandFrontend=true omits.
-  i18n.inputMethod.fcitx5.waylandFrontend = lib.mkForce false;
-
   users.users.jasonkwh.extraGroups = [ "cdrom" ];
 
   fileSystems."/" = {
