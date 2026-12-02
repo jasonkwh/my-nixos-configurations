@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796067956,
-        "narHash": "sha256-B61zMSScvhp5PqnzWrs6FOZ5jfmWjWNagymQ25/VDgQ=",
+        "lastModified": 1796182753,
+        "narHash": "sha256-jr+hiHWmRpp//sDa5Xe/SmsxO/F/gCPEICgTai/h0Go=",
         "owner": "jasonkwh",
         "repo": "cursor-ide-nix",
-        "rev": "1825c6b46146465f13db01f82baa32b562560391",
+        "rev": "8423c48c474fd8bcf2180eabee6952531e531c9c",
         "type": "github"
       },
       "original": {
