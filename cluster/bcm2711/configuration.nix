@@ -27,10 +27,10 @@
   };
 
   # Keep the SD-card journal small — it was 3.2G.
-  services.journald.extraConfig = ''
-    SystemMaxUse=1G
-    MaxRetentionSec=14day
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "1G";
+    MaxRetentionSec = "14day";
+  };
 
   # 4GB Pi + WhatsApp gateway: cap concurrent kanban workers (fleet default is unset/unlimited).
   services.hermes-agent.settings.kanban.max_in_progress = 3;
