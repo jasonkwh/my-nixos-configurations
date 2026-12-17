@@ -250,10 +250,36 @@ in
     settings = if isLadderServer then serverSettings else clientSettings;
   };
 
-  # After _secret substitution, so a multi-line server file can be expanded.
-  systemd.services.sing-box.serviceConfig.ExecStartPre = lib.mkIf isLadderClient (lib.mkAfter [
-    "+${clientServers}"
-  ]);
+  systemd.services.sing-box.serviceConfig = lib.mkMerge [
+    (lib.mkIf isLadderServer {
+      NoNewPrivileges = true;
+      ProtectSystem = "strict";
+      ProtectHome = true;
+      PrivateTmp = true;
+      PrivateDevices = true;
+      ProtectKernelTunables = true;
+      ProtectKernelModules = true;
+      ProtectControlGroups = true;
+      ProtectProc = "invisible";
+      ProtectClock = true;
+      ProtectHostname = true;
+      RestrictSUIDSGID = true;
+      RestrictRealtime = true;
+      LockPersonality = true;
+      RestrictNamespaces = true;
+      SystemCallArchitectures = "native";
+      RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
+      UMask = "0077";
+
+      CapabilityBoundingSet = [ "" "CAP_NET_BIND_SERVICE" "CAP_NET_RAW" ];
+      AmbientCapabilities = [ "" "CAP_NET_BIND_SERVICE" "CAP_NET_RAW" ];
+    })
+
+    # After _secret substitution, so a multi-line server file can be expanded.
+    (lib.mkIf isLadderClient {
+      ExecStartPre = lib.mkAfter [ "+${clientServers}" ];
+    })
+  ];
 
   networking.firewall.allowedTCPPorts = lib.mkIf isLadderServer [ 443 ];
 
