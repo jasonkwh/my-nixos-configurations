@@ -54,6 +54,8 @@ let
         tag = "direct";
       }
     ];
+
+    route.auto_detect_interface = true;
   };
 
   # Full tunnel. proxy-env/server is one address per line, no port: an IPv4
