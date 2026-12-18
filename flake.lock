@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797545135,
-        "narHash": "sha256-oCELGVI+sTifeiMUFR7OVftbyKivgSKTBTtDl8Xi53A=",
+        "lastModified": 1797559395,
+        "narHash": "sha256-l2H9yFLdAdeuIbcWgA4RX/tDDl59P5JXeKlP3IffXq4=",
         "owner": "jasonkwh",
         "repo": "cursor-ide-nix",
-        "rev": "d410e7f9535aa97f698aae2451ad354ee3ccb2c4",
+        "rev": "815839131764b8c09d21edb7799189a73d107cce",
         "type": "github"
       },
       "original": {
@@ -156,11 +156,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797424062,
-        "narHash": "sha256-sgUkOj9IvZd3pjXHWrzJ1Q83XkBg/cvjHifiuKSyLLo=",
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c11a2397baf84ceae79f44c86f57452c4320fde8",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
         "type": "github"
       },
       "original": {
@@ -261,11 +261,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797545011,
-        "narHash": "sha256-NrP1VXlRwaIkJ7oTgb4B42DlD6uzZJMJICByfwOJZlk=",
+        "lastModified": 1797559163,
+        "narHash": "sha256-b5PIVhOdePnVjbGwOZ+CP3bibta7petMYI1CQrOm5b0=",
         "owner": "jasonkwh",
         "repo": "shengos-daemon",
-        "rev": "31c6217740149978d09cb8d3ded75fdb57a446d2",
+        "rev": "769162d4080141caafaf56c9e02d6857fd27482e",
         "type": "github"
       },
       "original": {
