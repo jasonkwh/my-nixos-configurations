@@ -46,6 +46,7 @@ in
     };
     package = config.boot.kernelPackages.nvidia_x11_legacy470;
     powerManagement.enable = false;
+    nvidiaSettings = false;
     # legacy 470 has no open-kernel-module variant; upstream default (null
     # for driver >= 560) breaks the !open assertion — pin it to false.
     open = lib.mkForce false;
