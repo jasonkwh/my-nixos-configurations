@@ -15,7 +15,7 @@ in
     ];
   };
 
-  time.timeZone = "Australia/Melbourne";
+  time.timeZone = "Asia/Shanghai";
 
   boot = {
     # Resume hibernation image from the 7520u swap partition.

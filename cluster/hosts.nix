@@ -18,6 +18,7 @@
     hostSystem = "x86_64-linux";
     isLaptop = true;
     isBuilder = true;
+    isLadderClient = true;
     buildSpeed = 3;
     maxBuildJobs = 4;
     hostPublicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIODXodoJLkTtxwWGkqXIWW2dC0BXN/uHgb7eABbczTEZ";
